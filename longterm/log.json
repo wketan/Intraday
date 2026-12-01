@@ -295,7 +295,10 @@
 "stock": "PAYTM",
 "joined": "2026-11-19",
 "join_px": 1725.9,
-"join_nifty": 25514.3
+"join_nifty": 25514.3,
+"left": "2026-11-27",
+"left_px": 1741.9,
+"left_nifty": 25607.2
 },
 {
 "stock": "GVT&D",
@@ -337,7 +340,10 @@
 "stock": "OFSS",
 "joined": "2026-11-25",
 "join_px": 9275.0,
-"join_nifty": 25819.25
+"join_nifty": 25819.25,
+"left": "2026-11-27",
+"left_px": 9250.0,
+"left_nifty": 25607.2
 },
 {
 "stock": "TORNTPHARM",
@@ -352,7 +358,28 @@
 "stock": "ADANIPOWER",
 "joined": "2026-11-26",
 "join_px": 208.3,
-"join_nifty": 25884.5
+"join_nifty": 25884.5,
+"left": "2026-11-27",
+"left_px": 205.25,
+"left_nifty": 25607.2
+},
+{
+"stock": "ADANIENSOL",
+"joined": "2026-11-27",
+"join_px": 1337.0,
+"join_nifty": 25607.2
+},
+{
+"stock": "APLAPOLLO",
+"joined": "2026-11-27",
+"join_px": 1509.5,
+"join_nifty": 25607.2
+},
+{
+"stock": "NYKAA",
+"joined": "2026-11-27",
+"join_px": 350.65,
+"join_nifty": 25607.2
 }
 ]
 }
