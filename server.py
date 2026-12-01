@@ -7957,6 +7957,11 @@ def paper_post(action):
         elif action == "note":
             paper_book.note(d.get("text", ""))
             r = {"ok": True}
+        elif action == "restore":
+            r = paper_book.restore(d.get("history") or [])
+        elif action == "slack":
+            SlackAlert.send(str(d.get("text", ""))[:3500])
+            r = {"ok": True}
         elif action == "quote":
             c = paper_book.find(d["inst"], d["strike"], d["type"].upper(), d.get("expiry"))
             r = {**c, **(paper_book.quote([c["token"]]).get(c["token"]) or {})}

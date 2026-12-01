@@ -108,12 +108,40 @@ class PaperBook:
     def _roll_day(self):
         d = self._now().strftime("%Y-%m-%d")
         if self.state.get("day") != d:
-            # A new day starts with a fresh ₹1,00,000. Past days stay in "history".
+            # A new day carries forward what the account was worth at the last close (Ketan, 1 Dec:
+            # "start with the remaining amount"). Past days stay in "history".
             hist = self.state.get("history", [])
+            carry = START_CASH
             if self.state.get("day"):
-                hist.append(self.summary())
-            self.state = {"day": d, "cash": START_CASH, "positions": [], "closed": [], "notes": [],
-                          "next_id": 1, "history": hist[-30:]}
+                s = self.summary()
+                # A restored day that already sits in history (and traded nothing since) is not added twice.
+                if self.state.get("closed") or not any(h.get("day") == s["day"] for h in hist):
+                    hist.append(s)
+                carry = s["equity"]
+            elif hist:
+                carry = hist[-1]["equity"]
+            self.state = {"day": d, "day_start": round(carry, 2), "cash": round(carry, 2), "positions": [],
+                          "closed": [], "notes": [], "next_id": 1, "history": hist[-60:]}
+
+    def restore(self, history):
+        """Re-seed past days after a redeploy wiped the disk (Railway has no volume). Angel keeps the
+        ledger on its server and sends it back; today's book restarts from the last day's close."""
+        with self.lock:
+            if self.state.get("positions"):
+                raise ValueError("positions open, not restoring")
+            hist = [h for h in history if h.get("day") and h.get("equity")]
+            hist.sort(key=lambda h: h["day"])
+            if not hist:
+                raise ValueError("empty history")
+            today = self.state.get("day") == self._now().strftime("%Y-%m-%d")
+            closed_today = self.state.get("closed") if today else []
+            if closed_today:
+                raise ValueError("today already has trades, not restoring")
+            self.state = {"day": None, "cash": hist[-1]["equity"], "positions": [], "closed": [], "notes": [],
+                          "next_id": 1, "history": hist[-60:]}
+            self._roll_day()
+            self._save()
+            return self.summary()
 
     def buy(self, inst, strike, otype, lots, sl, target, why, expiry=None, trail=None):
         with self.lock:
@@ -242,7 +270,7 @@ class PaperBook:
         s = self.summary()
         self._tell(f"🧪 *Paper SELL {p['label']}* at ₹{p['exit']} ({p['exit_why']}) · "
                    f"{'+' if p['pnl'] >= 0 else ''}₹{p['pnl']:,.0f} ({p['pnl_pct']:+.1f}%) after ₹{p['charges']:.0f} costs\n"
-                   f"Day so far: {'+' if s['net'] >= 0 else ''}₹{s['net']:,.0f} on ₹1,00,000")
+                   f"Today: {'+' if s['net'] >= 0 else ''}₹{s['net']:,.0f} on ₹{s['day_start']:,.0f} · since 1 Dec: {'+' if s['total'] >= 0 else ''}₹{s['total']:,.0f}")
 
     def summary(self):
         st = self.state
@@ -253,9 +281,11 @@ class PaperBook:
         realised = sum(p["pnl"] for p in st["closed"])
         equity = st["cash"] + open_val
         wins = [p for p in st["closed"] if p["pnl"] > 0]
-        return {"day": st.get("day"), "start": START_CASH, "cash": round(st["cash"], 2),
+        day_start = st.get("day_start") or START_CASH
+        return {"day": st.get("day"), "start": START_CASH, "day_start": round(day_start, 2), "cash": round(st["cash"], 2),
                 "open_value": round(open_val, 2), "equity": round(equity, 2),
-                "net": round(equity - START_CASH, 2), "realised": round(realised, 2),
+                "net": round(equity - day_start, 2), "total": round(equity - START_CASH, 2),
+                "realised": round(realised, 2),
                 "trades": len(st["closed"]), "wins": len(wins),
                 "charges": round(sum(p["charges"] for p in st["closed"]), 2)}
 
