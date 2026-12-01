@@ -8011,6 +8011,11 @@ def pw_replay():
     if df is None or df.empty:
         return jsonify({"contract": row["symbol"], "error": "no candles"}), 200
     lot = int(row.get("lotsize") or info["lot_size"])
+    if flask_request.args.get("raw") == "1":     # plain 5m candles, for studies (crossover counts across all options)
+        return jsonify({"contract": row["symbol"], "expiry": row["expiry"], "lot": lot,
+                        "candles": [{"t": str(r["timestamp"])[:16], "o": float(r["open"]), "h": float(r["high"]),
+                                     "l": float(r["low"]), "c": float(r["close"]), "v": float(r["volume"])}
+                                    for _, r in df.iterrows()]})
     out = _pw_replay(df, lot, day=flask_request.args.get("day") or None,
                      expiry_day=flask_request.args.get("expiry_day") == "1",
                      detail=flask_request.args.get("detail") == "1")
