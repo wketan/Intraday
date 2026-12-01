@@ -464,5 +464,45 @@
   "time": "14:50",
   "vol_ratio": 1.38,
   "wall": 25500.0
+ },
+ {
+  "bar": "09:35",
+  "contract": "NIFTY 26100 CE",
+  "day": "2026-12-01",
+  "entry": 60.55,
+  "kind": "skipped",
+  "lot": 65,
+  "outcome": {
+   "result": "OPEN"
+  },
+  "risk_per_lot": 984,
+  "sl": 45.41,
+  "t1": 91.32,
+  "t2": 106.7,
+  "time": "09:40",
+  "why": [
+   "macd"
+  ]
+ },
+ {
+  "atr": 14.69,
+  "bar": "09:35",
+  "contract": "NIFTY 26100 CE",
+  "day": "2026-12-01",
+  "entry": 60.55,
+  "flow": "neutral",
+  "flow_note": "",
+  "kind": "cross",
+  "lot": 65,
+  "outcome": {
+   "result": "OPEN"
+  },
+  "potential": 22.0,
+  "reach_factor": 1.5,
+  "room": 64.2,
+  "target": 82.6,
+  "time": "09:40",
+  "vol_ratio": 1.93,
+  "wall": 26100.0
  }
 ]

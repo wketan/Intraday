@@ -685,6 +685,14 @@
 .kpis.six+.kpis.six{margin-top:14px}
 .kpis.six .kpi.tl{cursor:default;min-width:0}
 .kpi.tl small.lv{font-size:.78em;opacity:.7;font-weight:500}
+.pp-log{padding:14px 18px;display:grid;gap:10px}
+.pp-log .it{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:baseline;font-size:13px;line-height:1.45;color:var(--ink2)}
+.pp-log .it b{color:var(--ink)}
+.pp-log .it .t{font-weight:700;color:var(--ink3);font-variant-numeric:tabular-nums}
+.pp-log .it .r{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pp-log .it .r.up{color:var(--good)} .pp-log .it .r.dn{color:var(--bad)}
+.pp-log h4{margin:2px 0 0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+@media (max-width:640px){.pp-log .it{grid-template-columns:48px 1fr}.pp-log .it .r{grid-column:2}}
 .kpis.six .kpi.tl[data-sw],.kpis.six .kpi.tl[data-tg]{cursor:pointer;outline:2px solid transparent;outline-offset:3px;transition:transform .5s var(--spring),box-shadow .4s var(--ease),outline-color .25s}
 .kpis.six .kpi.tl[data-sw]:hover,.kpis.six .kpi.tl[data-tg]:hover{transform:translateY(-2px)}
 .kpis.six .kpi.tl[data-sw]:focus-visible,.kpis.six .kpi.tl[data-tg]:focus-visible{outline-color:var(--accent)}
@@ -982,6 +990,22 @@
       const em = el.querySelector('.lab em');
       if (em && x.stage === 'running' && pwState(x) === 'ok') em.textContent = `${x.done_pct}% done`;
     });
+  }
+  function paperHtml() {
+    const P = S.paper;
+    const head = `<div class="tb rise" style="--i:8" id="go-paper"><h2>Claude paper trading <span class="tag">${P ? P.positions.length + ' open' : '-'}</span></h2><span class="stamp">Pretend ₹1,00,000. Claude picks every F&amp;O trade; fills at the live bid/ask with real costs; stops and targets checked every 3 s; all closed at ${P ? esc(P.square_off) : '15:20'}. No real orders.</span></div>`;
+    if (!P) return head + `<div class="table glass"><div class="empty">${esc(S.paperErr || 'Loading the paper book')}</div></div>`;
+    const m = P.summary, sg = v => (v >= 0 ? 'up' : 'dn');
+    const tiles = [
+      `<div class="kpi tl t-${m.net >= 0 ? 'mint' : 'blush'} pop" style="--i:9"><div class="lab"><span>Today's result</span><em>${esc(m.day || '')}</em></div><div class="nm">${m.net >= 0 ? 'Profit' : 'Loss'} so far</div><div class="val">${inr(m.net, true)}</div><div class="sub">${(m.net / m.start * 100).toFixed(2)}% on ${inr(m.start)} · booked ${inr(m.realised, true)} · costs ${inr(m.charges)}</div></div>`,
+      `<div class="kpi tl t-sky pop" style="--i:10"><div class="lab"><span>Account</span><em>${m.trades} closed · ${m.wins} won</em></div><div class="nm">Worth now</div><div class="val">${inr(m.equity)}</div><div class="sub">Cash ${inr(m.cash)} · in trades ${inr(m.open_value)}</div></div>`
+    ].concat(P.positions.map((x, i) => `<div class="kpi tl t-${x.upnl >= 0 ? 'mint' : 'butter'} pop" style="--i:${i + 11}" title="${esc(x.why)}"><div class="lab"><span>Open · in ${esc(x.in.slice(0, 5))}</span><em>${x.lots} lot · ${x.qty} qty</em></div>
+      <div class="nm">${esc(x.label)}<span class="ot"> ${esc(x.expiry)}</span></div><div class="val">${inr(x.upnl, true)}</div>
+      <div class="sub">Bought ₹${num(x.entry, 1)}, now ₹${num(x.ltp, 1)} <small class="lv">live ${esc(x.at || '')}</small> (${x.upct >= 0 ? '+' : ''}${x.upct}%) · SL ₹${num(x.sl, 1)}${x.trail ? ' trailing' : ''} · target ₹${num(x.target, 1)} · capital ${inr(x.cost)}</div></div>`));
+    const closed = P.closed.slice().reverse().map(x => `<div class="it"><span class="t">${esc(x.out.slice(0, 5))}</span><span><b>${esc(x.label)}</b> ${x.lots} lot: bought ₹${num(x.entry, 1)} at ${esc(x.in.slice(0, 5))}, sold ₹${num(x.exit, 1)} (${esc(x.exit_why)}). ${esc(x.why)}</span><span class="r ${sg(x.pnl)}">${inr(x.pnl, true)}</span></div>`).join('');
+    const notes = P.notes.slice().reverse().map(n => `<div class="it"><span class="t">${esc(n.at)}</span><span>${esc(n.text)}</span><span></span></div>`).join('');
+    return head + `<div class="kpis six">${tiles.join('')}</div>` +
+      (closed || notes ? `<div class="table glass pp-log">${closed ? '<h4>Closed trades</h4>' + closed : ''}${notes ? '<h4>Claude\'s thinking</h4>' + notes : ''}</div>` : '');
   }
   function pwSection() {
     const pw = S.pw;
@@ -1574,6 +1598,8 @@
 
     <div id="smSlot"></div>
 
+    <div id="paperSlot">${paperHtml()}</div>
+
     ${pwSection()}
 
     <div class="tb rise" style="--i:8" id="go-sig"><h2>Signals <span class="tag">${cards.length}</span></h2><span class="stamp">tap a card for entry, SL, targets and lot sizing for your ${inr(capital)}</span></div>
@@ -1757,6 +1783,12 @@
     if (same) pwPatch(fresh); else render();
   };
   loadPw(); setInterval(loadPw, 5000);
+  const loadPaper = async () => {
+    try { S.paper = await api('/api/paper', 15000); S.paperErr = null; }
+    catch (e) { S.paperErr = 'Paper book not reachable yet, retrying'; }
+    const slot = document.getElementById('paperSlot'); if (slot) slot.innerHTML = paperHtml();
+  };
+  loadPaper(); setInterval(loadPaper, 5000);
   poll('swing', '/api/swing/positions', 120000);
   poll('screen', '/api/swing/screen', 120000, null, 40000);
   // Long-term analysis is a static file that the daily job commits to this site.

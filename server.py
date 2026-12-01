@@ -7917,6 +7917,56 @@ pw_watch = PremiumWatch(engine.client, _master, INSTRUMENTS, SlackAlert.send,
                         bias_fn=_sm_bias, log=log, tz=IST, chain_fn=_pw_chain, db_path=DB_PATH)
 
 
+# ── Claude paper trading: ₹1,00,000 pretend book, Claude places the trades ──
+from paper import PaperBook
+import hashlib as _hl
+paper_book = PaperBook(engine.client, _master, INSTRUMENTS, IST,
+                       os.path.join(os.path.dirname(os.path.abspath(DB_PATH)), "paper_book.json"),
+                       log=log, slack=SlackAlert.send)
+paper_book.run()
+
+
+def _paper_auth():
+    k = (flask_request.headers.get("X-Paper-Key") or "").strip()
+    return bool(k) and _hl.sha256(k.encode()).hexdigest() == paper_book_key_sha()
+
+
+def paper_book_key_sha():
+    from paper import KEY_SHA
+    return KEY_SHA
+
+
+@app.route("/api/paper")
+def paper_get():
+    return jsonify(paper_book.snapshot())
+
+
+@app.route("/api/paper/<action>", methods=["POST"])
+def paper_post(action):
+    if not _paper_auth():
+        return jsonify({"error": "Unauthorized"}), 401
+    d = flask_request.get_json(force=True) or {}
+    try:
+        if action == "buy":
+            r = paper_book.buy(d["inst"], d["strike"], d["type"].upper(), d.get("lots", 1), d["sl"], d["target"],
+                               d.get("why", ""), expiry=d.get("expiry"), trail=d.get("trail"))
+        elif action == "exit":
+            r = paper_book.exit(d["id"], d.get("why", "Claude exit"))
+        elif action == "modify":
+            r = paper_book.modify(d["id"], d.get("why", ""), sl=d.get("sl"), target=d.get("target"), trail=d.get("trail"))
+        elif action == "note":
+            paper_book.note(d.get("text", ""))
+            r = {"ok": True}
+        elif action == "quote":
+            c = paper_book.find(d["inst"], d["strike"], d["type"].upper(), d.get("expiry"))
+            r = {**c, **(paper_book.quote([c["token"]]).get(c["token"]) or {})}
+        else:
+            return jsonify({"error": "unknown action"}), 404
+        return jsonify({"ok": True, "result": r})
+    except Exception as e:
+        return jsonify({"ok": False, "error": str(e)}), 400
+
+
 @app.route("/api/pw/stats")
 def pw_stats():
     """Success rate of crossover alerts, forming forecasts and skipped crosses (all days kept)."""
