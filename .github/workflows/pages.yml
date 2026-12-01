@@ -27,8 +27,9 @@ jobs:
       - name: Stage dashboard for Pages
         run: |
           mkdir -p _site
-          cp index.html _site/index.html
-          cp console.html _site/console.html
+          # Publish every page (desk, smart, console, ...), not just two. This workflow and the
+          # branch build both deploy Pages; whichever finishes last wins, so both must be complete.
+          rsync -a --exclude .git --exclude .github --exclude _site ./ _site/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
