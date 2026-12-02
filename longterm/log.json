@@ -16,7 +16,10 @@
 "stock": "POWERINDIA",
 "joined": "2026-10-30",
 "join_px": 27225.0,
-"join_nifty": 23053.1
+"join_nifty": 23053.1,
+"left": "2026-12-02",
+"left_px": 32365.0,
+"left_nifty": 25635.75
 },
 {
 "stock": "BHEL",
@@ -43,7 +46,10 @@
 "stock": "BHARATFORG",
 "joined": "2026-10-30",
 "join_px": 1720.0,
-"join_nifty": 23053.1
+"join_nifty": 23053.1,
+"left": "2026-12-02",
+"left_px": 1790.1,
+"left_nifty": 25635.75
 },
 {
 "stock": "AUROPHARMA",
@@ -175,7 +181,10 @@
 "stock": "RADICO",
 "joined": "2026-11-06",
 "join_px": 4515.2,
-"join_nifty": 25030.35
+"join_nifty": 25030.35,
+"left": "2026-12-02",
+"left_px": 4590.0,
+"left_nifty": 25635.75
 },
 {
 "stock": "BSE",
@@ -313,7 +322,10 @@
 "stock": "TECHM",
 "joined": "2026-11-20",
 "join_px": 1746.2,
-"join_nifty": 25800.6
+"join_nifty": 25800.6,
+"left": "2026-12-02",
+"left_px": 905.15,
+"left_nifty": 25635.75
 },
 {
 "stock": "OFSS",
@@ -373,13 +385,46 @@
 "stock": "APLAPOLLO",
 "joined": "2026-11-27",
 "join_px": 1509.5,
-"join_nifty": 25607.2
+"join_nifty": 25607.2,
+"left": "2026-12-02",
+"left_px": 1619.8,
+"left_nifty": 25635.75
 },
 {
 "stock": "NYKAA",
 "joined": "2026-11-27",
 "join_px": 350.65,
 "join_nifty": 25607.2
+},
+{
+"stock": "BOSCHLTD",
+"joined": "2026-12-02",
+"join_px": 53890.0,
+"join_nifty": 25635.75
+},
+{
+"stock": "ADANIPOWER",
+"joined": "2026-12-02",
+"join_px": 197.96,
+"join_nifty": 25635.75
+},
+{
+"stock": "PAYTM",
+"joined": "2026-12-02",
+"join_px": 1740.9,
+"join_nifty": 25635.75
+},
+{
+"stock": "ADANIGREEN",
+"joined": "2026-12-02",
+"join_px": 1220.6,
+"join_nifty": 25635.75
+},
+{
+"stock": "HINDCOPPER",
+"joined": "2026-12-02",
+"join_px": 405.0,
+"join_nifty": 25635.75
 }
 ]
 }
