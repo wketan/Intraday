@@ -123,6 +123,20 @@ class PaperBook:
             self.state = {"day": d, "day_start": round(carry, 2), "cash": round(carry, 2), "positions": [],
                           "closed": [], "notes": [], "next_id": 1, "history": hist[-60:]}
 
+    def restore_today(self, today):
+        """Put back today's closed trades and notes after a mid-day restart (Railway wipes the disk)."""
+        with self.lock:
+            if self.state.get("positions"):
+                raise ValueError("positions open, not restoring")
+            if today.get("day") != self._now().strftime("%Y-%m-%d"):
+                raise ValueError("not today's book")
+            for k in ("day", "day_start", "cash", "closed", "notes", "next_id"):
+                if k in today:
+                    self.state[k] = today[k]
+            self.state["positions"] = []
+            self._save()
+            return self.summary()
+
     def restore(self, history):
         """Re-seed past days after a redeploy wiped the disk (Railway has no volume). Angel keeps the
         ledger on its server and sends it back; today's book restarts from the last day's close."""

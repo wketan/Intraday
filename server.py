@@ -7959,6 +7959,13 @@ def paper_post(action):
             r = {"ok": True}
         elif action == "restore":
             r = paper_book.restore(d.get("history") or [])
+            if d.get("today"):
+                r = paper_book.restore_today(d["today"])
+        elif action == "relogin":
+            # Force a fresh Angel One login (2 Dec: the feed went silent after a 10:43 re-login).
+            engine.client.connected = False
+            engine.client.api = None
+            r = {"ok": bool(engine.client.login()), **engine.client.diag()}
         elif action == "slack":
             SlackAlert.send(str(d.get("text", ""))[:3500])
             r = {"ok": True}
