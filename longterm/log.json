@@ -424,7 +424,16 @@
 "stock": "HINDCOPPER",
 "joined": "2026-12-02",
 "join_px": 405.0,
-"join_nifty": 25635.75
+"join_nifty": 25635.75,
+"left": "2026-12-03",
+"left_px": 408.7,
+"left_nifty": 25648.5
+},
+{
+"stock": "NATIONALUM",
+"joined": "2026-12-03",
+"join_px": 302.75,
+"join_nifty": 25648.5
 }
 ]
 }
