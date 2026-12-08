@@ -433,7 +433,16 @@
 "stock": "NATIONALUM",
 "joined": "2026-12-03",
 "join_px": 302.75,
-"join_nifty": 25648.5
+"join_nifty": 25648.5,
+"left": "2026-12-04",
+"left_px": 300.95,
+"left_nifty": 25698.9
+},
+{
+"stock": "RADICO",
+"joined": "2026-12-04",
+"join_px": 4599.6,
+"join_nifty": 25698.9
 }
 ]
 }
