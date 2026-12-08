@@ -346,7 +346,10 @@
 "stock": "ZYDUSLIFE",
 "joined": "2026-11-25",
 "join_px": 1236.0,
-"join_nifty": 25819.25
+"join_nifty": 25819.25,
+"left": "2026-12-07",
+"left_px": 1205.0,
+"left_nifty": 25921.2
 },
 {
 "stock": "OFSS",
@@ -443,6 +446,12 @@
 "joined": "2026-12-04",
 "join_px": 4599.6,
 "join_nifty": 25698.9
+},
+{
+"stock": "POWERINDIA",
+"joined": "2026-12-07",
+"join_px": 31250.0,
+"join_nifty": 25921.2
 }
 ]
 }
