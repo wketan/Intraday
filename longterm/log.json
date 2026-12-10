@@ -235,7 +235,10 @@
 "stock": "ABB",
 "joined": "2026-11-13",
 "join_px": 7054.5,
-"join_nifty": 25144.3
+"join_nifty": 25144.3,
+"left": "2026-12-08",
+"left_px": 7509.5,
+"left_nifty": 25935.35
 },
 {
 "stock": "ADANIENSOL",
@@ -451,7 +454,22 @@
 "stock": "POWERINDIA",
 "joined": "2026-12-07",
 "join_px": 31250.0,
-"join_nifty": 25921.2
+"join_nifty": 25921.2,
+"left": "2026-12-08",
+"left_px": 31780.0,
+"left_nifty": 25935.35
+},
+{
+"stock": "HINDCOPPER",
+"joined": "2026-12-08",
+"join_px": 404.2,
+"join_nifty": 25935.35
+},
+{
+"stock": "BSE",
+"joined": "2026-12-08",
+"join_px": 4048.0,
+"join_nifty": 25935.35
 }
 ]
 }
