@@ -686,6 +686,19 @@
 .kpis.six .kpi.tl{cursor:default;min-width:0}
 .kpi.tl small.lv{font-size:.78em;opacity:.7;font-weight:500}
 .pp-log{margin-top:16px;padding:22px 26px;display:grid;gap:12px}
+.pp-trade{margin-top:16px;padding:20px 24px;display:grid;gap:14px}
+.pp-trade h4{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.pp-trade .hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.pp-trade .hd b{font-size:22px;color:var(--ink)}
+.pp-trade .hd .pl{margin-left:auto;font-size:22px;font-weight:800}
+.pp-trade .hd .pl.up{color:var(--good)} .pp-trade .hd .pl.dn{color:var(--bad)}
+.pp-trade .gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pp-trade .gr div{background:var(--glass2,rgba(0,0,0,.03));border-radius:14px;padding:10px 12px}
+.pp-trade .gr span{display:block;font-size:11.5px;color:var(--ink3);font-weight:600}
+.pp-trade .gr strong{display:block;font-size:17px;color:var(--ink);margin-top:2px}
+.pp-trade .gr em{font-style:normal;font-size:12px;color:var(--ink3);font-weight:600}
+.pp-trade .why{font-size:13px;color:var(--ink2);line-height:1.5}
+@media (max-width:640px){.pp-trade .gr{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pp-log .it{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:baseline;font-size:13px;line-height:1.45;color:var(--ink2)}
 .pp-log .it b{color:var(--ink)}
 .pp-log .it .t{font-weight:700;color:var(--ink3);font-variant-numeric:tabular-nums}
@@ -1005,7 +1018,17 @@
       <div class="sub">Bought ₹${num(x.entry, 1)}, now ₹${num(x.ltp, 1)} <small class="lv">live ${esc(x.at || '')}</small> (${x.upct >= 0 ? '+' : ''}${x.upct}%) · SL ₹${num(x.sl, 1)}${x.trail ? ' trailing' : ''} · target ₹${num(x.target, 1)} · capital ${inr(x.cost)}</div></div>`));
     const closed = P.closed.slice().reverse().map(x => `<div class="it"><span class="t">${esc(x.out.slice(0, 5))}</span><span><b>${esc(x.label)}</b> ${x.lots} lot: bought ₹${num(x.entry, 1)} at ${esc(x.in.slice(0, 5))}, sold ₹${num(x.exit, 1)} (${esc(x.exit_why)}). ${esc(x.why)}</span><span class="r ${sg(x.pnl)}">${inr(x.pnl, true)}</span></div>`).join('');
     const notes = P.notes.slice().reverse().map(n => `<div class="it"><span class="t">${esc(n.at)}</span><span>${esc(n.text)}</span><span></span></div>`).join('');
-    return head + `<div class="kpis six">${tiles.join('')}</div>` +
+    const opened = P.positions.map(x => { const up = x.upnl >= 0;
+      return `<div class="table glass pp-trade"><h4>Open trade · bought at ${esc(x.in.slice(0, 5))}</h4>
+        <div class="hd"><b>${esc(x.label)}</b><span class="ot">${esc(x.expiry)} expiry · ${x.lots} lot (${x.qty} qty)</span><span class="pl ${up ? 'up' : 'dn'}">${inr(x.upnl, true)} (${x.upct >= 0 ? '+' : ''}${x.upct}%)</span></div>
+        <div class="gr">
+          <div><span>Entry price</span><strong>₹${num(x.entry, 2)}</strong><em>capital ${inr(x.cost)}</em></div>
+          <div><span>Now</span><strong>₹${num(x.ltp, 2)}</strong><em>live ${esc(x.at || '')}</em></div>
+          <div><span>Stop loss</span><strong>₹${num(x.sl, 2)}</strong><em>${num(x.entry - x.sl, 1)} pts below · risk ${inr((x.entry - x.sl) * x.qty)}${x.trail ? ' · trailing' : ''}</em></div>
+          <div><span>Target</span><strong>₹${num(x.target, 2)}</strong><em>${num(x.target - x.entry, 1)} pts above · gain ${inr((x.target - x.entry) * x.qty)}</em></div>
+        </div>
+        <div class="why"><b>Why:</b> ${esc(x.why || '')}</div></div>`; }).join('');
+    return head + `<div class="kpis six">${tiles.join('')}</div>` + opened +
       (closed || notes ? `<div class="table glass pp-log">${closed ? '<h4>Closed trades</h4>' + closed : ''}${notes ? '<h4>Claude\'s thinking</h4>' + notes : ''}</div>` : '');
   }
   function pwSection() {
