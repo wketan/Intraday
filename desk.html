@@ -686,40 +686,40 @@
 .kpis.six .kpi.tl{cursor:default;min-width:0}
 .kpi.tl small.lv{font-size:.78em;opacity:.7;font-weight:500}
 .pp-log{margin-top:16px;padding:22px 26px;display:grid;gap:12px}
-.pos{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px}
-.tk{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:22px 24px 20px;display:grid;gap:18px}
-.tk::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--tk)}
+.pos{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:12px}
+.tk{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:14px 16px 12px;display:grid;gap:10px;max-width:640px}
+.tk::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--tk)}
 .tk.ce{--tk:var(--good);--tkbg:color-mix(in srgb,var(--good) 12%,transparent)}
 .tk.pe{--tk:var(--bad);--tkbg:color-mix(in srgb,var(--bad) 12%,transparent)}
-.tk-hd{display:flex;align-items:center;gap:14px}
-.tk-ic{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:var(--tkbg);color:var(--tk);font-weight:800;font-size:13px;letter-spacing:.02em}
-.tk-nm{min-width:0;display:grid;gap:3px}
-.tk-nm b{font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tk-nm span{font-size:12.5px;font-weight:600;color:var(--ink3)}
-.tk-pl{margin-left:auto;text-align:right;display:grid;gap:4px;justify-items:end}
-.tk-pl b{font-size:26px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
-.tk-pl i{font-style:normal;font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;font-variant-numeric:tabular-nums}
+.tk-hd{display:flex;align-items:center;gap:10px}
+.tk-ic{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--tkbg);color:var(--tk);font-weight:800;font-size:11px;letter-spacing:.02em}
+.tk-nm{min-width:0;display:grid;gap:1px}
+.tk-nm b{font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-nm span{font-size:11.5px;font-weight:600;color:var(--ink3)}
+.tk-pl{margin-left:auto;display:flex;align-items:center;gap:8px}
+.tk-pl b{font-size:19px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.tk-pl i{font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;border-radius:99px;font-variant-numeric:tabular-nums}
 .tk-pl.up b{color:var(--good)} .tk-pl.up i{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good)}
 .tk-pl.dn b{color:var(--bad)} .tk-pl.dn i{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
-.tk-lad{position:relative;padding:30px 0 2px}
-.tk-bar{position:relative;height:8px;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--bad) 55%,transparent),var(--surface2) var(--e),color-mix(in srgb,var(--good) 55%,transparent))}
-.tk-e{position:absolute;top:-4px;left:var(--e);width:2px;height:16px;margin-left:-1px;border-radius:2px;background:var(--ink3)}
-.tk-now{position:absolute;top:0;left:var(--n);transform:translateX(-50%);display:grid;justify-items:center;gap:4px;transition:left 1s var(--spring)}
-.tk-now span{font-size:12px;font-weight:800;color:var(--ink);background:var(--surface2);padding:2px 8px;border-radius:99px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.tk-now i{width:14px;height:14px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--surface),var(--shadow)}
-.tk-lbl{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:10px;font-variant-numeric:tabular-nums}
-.tk-lbl div{display:grid;gap:2px}
+.tk-lad{position:relative;padding:24px 0 0}
+.tk-bar{position:relative;height:6px;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--bad) 55%,transparent),var(--surface2) var(--e),color-mix(in srgb,var(--good) 55%,transparent))}
+.tk-e{position:absolute;top:-4px;left:var(--e);width:2px;height:14px;margin-left:-1px;border-radius:2px;background:var(--ink3)}
+.tk-now{position:absolute;top:0;left:var(--n);transform:translateX(-50%);display:grid;justify-items:center;gap:3px;transition:left 1s var(--spring)}
+.tk-now span{font-size:11px;font-weight:800;color:var(--ink);background:var(--surface2);padding:1px 7px;border-radius:99px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tk-now i{width:12px;height:12px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--surface),var(--shadow)}
+.tk-lbl{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:7px;font-variant-numeric:tabular-nums}
+.tk-lbl div{display:grid;gap:0}
 .tk-lbl div:nth-child(2){text-align:center} .tk-lbl div:nth-child(3){text-align:right}
-.tk-lbl small{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3)}
-.tk-lbl b{font-size:15px;font-weight:800;color:var(--ink)}
-.tk-lbl em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--ink3)}
-.tk-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.tk-st div{background:var(--surface2);border-radius:16px;padding:10px 12px;display:grid;gap:2px}
-.tk-st small{font-size:11.5px;font-weight:700;color:var(--ink3)}
-.tk-st b{font-size:15px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
-.tk-why{font-size:12.5px;line-height:1.55;color:var(--ink2);display:flex;gap:8px;align-items:flex-start}
-.tk-why span{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:var(--surface2);color:var(--ink2)}
-@media (max-width:640px){.tk{padding:18px}.tk-st{grid-template-columns:repeat(2,minmax(0,1fr))}.tk-pl b{font-size:22px}}
+.tk-lbl small{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3)}
+.tk-lbl b{font-size:13.5px;font-weight:800;color:var(--ink)}
+.tk-lbl em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--ink3)}
+.tk-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tk-st div{background:var(--surface2);border-radius:11px;padding:6px 9px;display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.tk-st small{font-size:10.5px;font-weight:700;color:var(--ink3)}
+.tk-st b{font-size:12.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.tk-why{font-size:11.5px;line-height:1.45;color:var(--ink2);display:flex;gap:8px;align-items:flex-start}
+.tk-why span{flex:none;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:var(--surface2);color:var(--ink2)}
+@media (max-width:640px){.tk{padding:12px 14px}.tk-st{grid-template-columns:repeat(2,minmax(0,1fr))}.tk-pl b{font-size:17px}}
 .pp-log .it{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:baseline;font-size:13px;line-height:1.45;color:var(--ink2)}
 .pp-log .it b{color:var(--ink)}
 .pp-log .it .t{font-weight:700;color:var(--ink3);font-variant-numeric:tabular-nums}
@@ -1053,7 +1053,7 @@
             <div><small>Entry</small><b>₹${num(x.entry, 2)}</b><em>bought ${esc(x.in.slice(0, 5))}</em></div>
             <div><small>Target</small><b>₹${num(x.target, 2)}</b><em>+${num(x.target - x.entry, 1)} pts</em></div></div></div>
         <div class="tk-st"><div><small>Risk</small><b>${inr((x.entry - x.sl) * x.qty)}</b></div><div><small>Reward</small><b>${inr((x.target - x.entry) * x.qty)}</b></div>
-          <div><small>Capital</small><b>${inr(x.cost)}</b></div><div><small>Time left</small><b>${left(x)} min</b></div></div>
+          <div><small>Capital</small><b>${inr(x.cost)}</b></div><div><small>Time left</small><b>${left(x)}m</b></div></div>
         <div class="tk-why"><span>${idx === 'BANKNIFTY' ? 'Engine' : 'Claude'}</span>${esc(x.why || '')}</div></div>`; }).join('')}</div>`;
     return head + `<div class="kpis six">${tiles.join('')}</div>` + opened +
       (closed || notes ? `<div class="table glass pp-log">${closed ? '<h4>Closed trades</h4>' + closed : ''}${notes ? '<h4>Claude\'s thinking</h4>' + notes : ''}</div>` : '');
