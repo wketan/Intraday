@@ -686,19 +686,40 @@
 .kpis.six .kpi.tl{cursor:default;min-width:0}
 .kpi.tl small.lv{font-size:.78em;opacity:.7;font-weight:500}
 .pp-log{margin-top:16px;padding:22px 26px;display:grid;gap:12px}
-.pp-trade{margin-top:16px;padding:20px 24px;display:grid;gap:14px}
-.pp-trade h4{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
-.pp-trade .hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.pp-trade .hd b{font-size:22px;color:var(--ink)}
-.pp-trade .hd .pl{margin-left:auto;font-size:22px;font-weight:800}
-.pp-trade .hd .pl.up{color:var(--good)} .pp-trade .hd .pl.dn{color:var(--bad)}
-.pp-trade .gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.pp-trade .gr div{background:var(--glass2,rgba(0,0,0,.03));border-radius:14px;padding:10px 12px}
-.pp-trade .gr span{display:block;font-size:11.5px;color:var(--ink3);font-weight:600}
-.pp-trade .gr strong{display:block;font-size:17px;color:var(--ink);margin-top:2px}
-.pp-trade .gr em{font-style:normal;font-size:12px;color:var(--ink3);font-weight:600}
-.pp-trade .why{font-size:13px;color:var(--ink2);line-height:1.5}
-@media (max-width:640px){.pp-trade .gr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pos{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px}
+.tk{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:22px 24px 20px;display:grid;gap:18px}
+.tk::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--tk)}
+.tk.ce{--tk:var(--good);--tkbg:color-mix(in srgb,var(--good) 12%,transparent)}
+.tk.pe{--tk:var(--bad);--tkbg:color-mix(in srgb,var(--bad) 12%,transparent)}
+.tk-hd{display:flex;align-items:center;gap:14px}
+.tk-ic{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:var(--tkbg);color:var(--tk);font-weight:800;font-size:13px;letter-spacing:.02em}
+.tk-nm{min-width:0;display:grid;gap:3px}
+.tk-nm b{font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-nm span{font-size:12.5px;font-weight:600;color:var(--ink3)}
+.tk-pl{margin-left:auto;text-align:right;display:grid;gap:4px;justify-items:end}
+.tk-pl b{font-size:26px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.tk-pl i{font-style:normal;font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;font-variant-numeric:tabular-nums}
+.tk-pl.up b{color:var(--good)} .tk-pl.up i{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good)}
+.tk-pl.dn b{color:var(--bad)} .tk-pl.dn i{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.tk-lad{position:relative;padding:30px 0 2px}
+.tk-bar{position:relative;height:8px;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--bad) 55%,transparent),var(--surface2) var(--e),color-mix(in srgb,var(--good) 55%,transparent))}
+.tk-e{position:absolute;top:-4px;left:var(--e);width:2px;height:16px;margin-left:-1px;border-radius:2px;background:var(--ink3)}
+.tk-now{position:absolute;top:0;left:var(--n);transform:translateX(-50%);display:grid;justify-items:center;gap:4px;transition:left 1s var(--spring)}
+.tk-now span{font-size:12px;font-weight:800;color:var(--ink);background:var(--surface2);padding:2px 8px;border-radius:99px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tk-now i{width:14px;height:14px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--surface),var(--shadow)}
+.tk-lbl{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:10px;font-variant-numeric:tabular-nums}
+.tk-lbl div{display:grid;gap:2px}
+.tk-lbl div:nth-child(2){text-align:center} .tk-lbl div:nth-child(3){text-align:right}
+.tk-lbl small{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3)}
+.tk-lbl b{font-size:15px;font-weight:800;color:var(--ink)}
+.tk-lbl em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--ink3)}
+.tk-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tk-st div{background:var(--surface2);border-radius:16px;padding:10px 12px;display:grid;gap:2px}
+.tk-st small{font-size:11.5px;font-weight:700;color:var(--ink3)}
+.tk-st b{font-size:15px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.tk-why{font-size:12.5px;line-height:1.55;color:var(--ink2);display:flex;gap:8px;align-items:flex-start}
+.tk-why span{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:var(--surface2);color:var(--ink2)}
+@media (max-width:640px){.tk{padding:18px}.tk-st{grid-template-columns:repeat(2,minmax(0,1fr))}.tk-pl b{font-size:22px}}
 .pp-log .it{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:baseline;font-size:13px;line-height:1.45;color:var(--ink2)}
 .pp-log .it b{color:var(--ink)}
 .pp-log .it .t{font-weight:700;color:var(--ink3);font-variant-numeric:tabular-nums}
@@ -1013,21 +1034,27 @@
       `<div class="kpi tl t-${m.net >= 0 ? 'mint' : 'blush'} pop" style="--i:9"><div class="lab"><span>Today's result</span><em>${esc(m.day || '')}</em></div><div class="nm">${m.net >= 0 ? 'Profit' : 'Loss'} so far</div><div class="val">${inr(m.net, true)}</div><div class="sub">${(m.net / (m.day_start || m.start) * 100).toFixed(2)}% on today's ${inr(m.day_start || m.start)} · booked ${inr(m.realised, true)} · costs ${inr(m.charges)}</div></div>`,
       `<div class="kpi tl t-${(m.total ?? m.net) >= 0 ? 'mint' : 'blush'} pop" style="--i:10"><div class="lab"><span>Since 1 Dec</span><em>${(P.history || []).length + 1} day${(P.history || []).length ? 's' : ''}</em></div><div class="nm">Started with ${inr(m.start)}</div><div class="val">${inr(m.total ?? m.net, true)}</div><div class="sub">${(P.history || []).slice(-5).map(h => esc(h.day.slice(5)) + ' ' + inr(h.net, true)).join(' · ') || 'Day 1'}</div></div>`,
       `<div class="kpi tl t-sky pop" style="--i:10"><div class="lab"><span>Account</span><em>${m.trades} closed · ${m.wins} won</em></div><div class="nm">Worth now</div><div class="val">${inr(m.equity)}</div><div class="sub">Cash ${inr(m.cash)} · in trades ${inr(m.open_value)}</div></div>`
-    ].concat(P.positions.map((x, i) => `<div class="kpi tl t-${x.upnl >= 0 ? 'mint' : 'butter'} pop" style="--i:${i + 11}" title="${esc(x.why)}"><div class="lab"><span>Open · in ${esc(x.in.slice(0, 5))}</span><em>${x.lots} lot · ${x.qty} qty</em></div>
-      <div class="nm">${esc(x.label)}<span class="ot"> ${esc(x.expiry)}</span></div><div class="val">${inr(x.upnl, true)}</div>
-      <div class="sub">Bought ₹${num(x.entry, 1)}, now ₹${num(x.ltp, 1)} <small class="lv">live ${esc(x.at || '')}</small> (${x.upct >= 0 ? '+' : ''}${x.upct}%) · SL ₹${num(x.sl, 1)}${x.trail ? ' trailing' : ''} · target ₹${num(x.target, 1)} · capital ${inr(x.cost)}</div></div>`));
+    ];
     const closed = P.closed.slice().reverse().map(x => `<div class="it"><span class="t">${esc(x.out.slice(0, 5))}</span><span><b>${esc(x.label)}</b> ${x.lots} lot: bought ₹${num(x.entry, 1)} at ${esc(x.in.slice(0, 5))}, sold ₹${num(x.exit, 1)} (${esc(x.exit_why)}). ${esc(x.why)}</span><span class="r ${sg(x.pnl)}">${inr(x.pnl, true)}</span></div>`).join('');
     const notes = P.notes.slice().reverse().map(n => `<div class="it"><span class="t">${esc(n.at)}</span><span>${esc(n.text)}</span><span></span></div>`).join('');
-    const opened = P.positions.map(x => { const up = x.upnl >= 0;
-      return `<div class="table glass pp-trade"><h4>Open trade · bought at ${esc(x.in.slice(0, 5))}</h4>
-        <div class="hd"><b>${esc(x.label)}</b><span class="ot">${esc(x.expiry)} expiry · ${x.lots} lot (${x.qty} qty)</span><span class="pl ${up ? 'up' : 'dn'}">${inr(x.upnl, true)} (${x.upct >= 0 ? '+' : ''}${x.upct}%)</span></div>
-        <div class="gr">
-          <div><span>Entry price</span><strong>₹${num(x.entry, 2)}</strong><em>capital ${inr(x.cost)}</em></div>
-          <div><span>Now</span><strong>₹${num(x.ltp, 2)}</strong><em>live ${esc(x.at || '')}</em></div>
-          <div><span>Stop loss</span><strong>₹${num(x.sl, 2)}</strong><em>${num(x.entry - x.sl, 1)} pts below · risk ${inr((x.entry - x.sl) * x.qty)}${x.trail ? ' · trailing' : ''}</em></div>
-          <div><span>Target</span><strong>₹${num(x.target, 2)}</strong><em>${num(x.target - x.entry, 1)} pts above · gain ${inr((x.target - x.entry) * x.qty)}</em></div>
-        </div>
-        <div class="why"><b>Why:</b> ${esc(x.why || '')}</div></div>`; }).join('');
+    const tmin = x => x.label.startsWith('BANKNIFTY') ? 60 : 30;
+    const left = x => { const [h, m] = x.in.split(':').map(Number), end = h * 60 + m + tmin(x), d = new Date(), now = d.getHours() * 60 + d.getMinutes(); return Math.max(0, end - now); };
+    const opened = !P.positions.length ? '' : `<div class="pos">${P.positions.map(x => { const up = x.upnl >= 0, ce = /CE$/.test(x.label);
+      const lo = Math.min(x.sl, x.ltp), hi = Math.max(x.target, x.ltp), span = (hi - lo) || 1;
+      const pe = ((x.entry - lo) / span * 100).toFixed(1), pn = Math.min(97, Math.max(3, (x.ltp - lo) / span * 100)).toFixed(1);
+      const [idx, k, typ] = x.label.split(' ');
+      return `<div class="tk ${ce ? 'ce' : 'pe'}">
+        <div class="tk-hd"><div class="tk-ic">${idx === 'BANKNIFTY' ? 'BN' : 'NF'}</div>
+          <div class="tk-nm"><b>${esc(idx)} ${esc(k)} ${esc(typ)}</b><span>${ce ? 'Call' : 'Put'} · ${esc(x.expiry)} · ${x.lots} lot (${x.qty}) · in at ${esc(x.in.slice(0, 5))}</span></div>
+          <div class="tk-pl ${up ? 'up' : 'dn'}"><b>${inr(x.upnl, true)}</b><i>${x.upct >= 0 ? '+' : ''}${x.upct}%</i></div></div>
+        <div class="tk-lad" style="--e:${pe}%;--n:${pn}%"><div class="tk-bar"><span class="tk-e"></span></div>
+          <div class="tk-now"><span>₹${num(x.ltp, 2)}</span><i></i></div>
+          <div class="tk-lbl"><div><small>Stop loss</small><b>₹${num(x.sl, 2)}</b><em>−${num(x.entry - x.sl, 1)} pts</em></div>
+            <div><small>Entry</small><b>₹${num(x.entry, 2)}</b><em>live ${esc(x.at || '')}</em></div>
+            <div><small>Target</small><b>₹${num(x.target, 2)}</b><em>+${num(x.target - x.entry, 1)} pts</em></div></div></div>
+        <div class="tk-st"><div><small>Risk</small><b>${inr((x.entry - x.sl) * x.qty)}</b></div><div><small>Reward</small><b>${inr((x.target - x.entry) * x.qty)}</b></div>
+          <div><small>Capital</small><b>${inr(x.cost)}</b></div><div><small>Time left</small><b>${left(x)} min</b></div></div>
+        <div class="tk-why"><span>${idx === 'BANKNIFTY' ? 'Engine' : 'Claude'}</span>${esc(x.why || '')}</div></div>`; }).join('')}</div>`;
     return head + `<div class="kpis six">${tiles.join('')}</div>` + opened +
       (closed || notes ? `<div class="table glass pp-log">${closed ? '<h4>Closed trades</h4>' + closed : ''}${notes ? '<h4>Claude\'s thinking</h4>' + notes : ''}</div>` : '');
   }
