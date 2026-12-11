@@ -418,7 +418,10 @@
 "stock": "PAYTM",
 "joined": "2026-12-02",
 "join_px": 1740.9,
-"join_nifty": 25635.75
+"join_nifty": 25635.75,
+"left": "2026-12-11",
+"left_px": 1714.8,
+"left_nifty": 25726.35
 },
 {
 "stock": "ADANIGREEN",
@@ -463,13 +466,28 @@
 "stock": "HINDCOPPER",
 "joined": "2026-12-08",
 "join_px": 404.2,
-"join_nifty": 25935.35
+"join_nifty": 25935.35,
+"left": "2026-12-11",
+"left_px": 394.7,
+"left_nifty": 25726.35
 },
 {
 "stock": "BSE",
 "joined": "2026-12-08",
 "join_px": 4048.0,
 "join_nifty": 25935.35
+},
+{
+"stock": "ABB",
+"joined": "2026-12-11",
+"join_px": 7424.0,
+"join_nifty": 25726.35
+},
+{
+"stock": "UNIONBANK",
+"joined": "2026-12-11",
+"join_px": 210.49,
+"join_nifty": 25726.35
 }
 ]
 }
