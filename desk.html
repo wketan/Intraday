@@ -1048,9 +1048,9 @@
           <div class="tk-nm"><b>${esc(idx)} ${esc(k)} ${esc(typ)}</b><span>${ce ? 'Call' : 'Put'} · ${esc(x.expiry)} · ${x.lots} lot (${x.qty}) · in at ${esc(x.in.slice(0, 5))}</span></div>
           <div class="tk-pl ${up ? 'up' : 'dn'}"><b>${inr(x.upnl, true)}</b><i>${x.upct >= 0 ? '+' : ''}${x.upct}%</i></div></div>
         <div class="tk-lad" style="--e:${pe}%;--n:${pn}%"><div class="tk-bar"><span class="tk-e"></span></div>
-          <div class="tk-now"><span>₹${num(x.ltp, 2)}</span><i></i></div>
+          <div class="tk-now"><span>Now ₹${num(x.ltp, 2)} <small style="font-weight:600;color:var(--ink3)">${esc((x.at || '').slice(0, 5))}</small></span><i></i></div>
           <div class="tk-lbl"><div><small>Stop loss</small><b>₹${num(x.sl, 2)}</b><em>−${num(x.entry - x.sl, 1)} pts</em></div>
-            <div><small>Entry</small><b>₹${num(x.entry, 2)}</b><em>live ${esc(x.at || '')}</em></div>
+            <div><small>Entry</small><b>₹${num(x.entry, 2)}</b><em>bought ${esc(x.in.slice(0, 5))}</em></div>
             <div><small>Target</small><b>₹${num(x.target, 2)}</b><em>+${num(x.target - x.entry, 1)} pts</em></div></div></div>
         <div class="tk-st"><div><small>Risk</small><b>${inr((x.entry - x.sl) * x.qty)}</b></div><div><small>Reward</small><b>${inr((x.target - x.entry) * x.qty)}</b></div>
           <div><small>Capital</small><b>${inr(x.cost)}</b></div><div><small>Time left</small><b>${left(x)} min</b></div></div>
