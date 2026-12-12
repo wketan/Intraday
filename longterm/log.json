@@ -487,7 +487,16 @@
 "stock": "UNIONBANK",
 "joined": "2026-12-11",
 "join_px": 210.49,
-"join_nifty": 25726.35
+"join_nifty": 25726.35,
+"left": "2026-12-10",
+"left_px": 213.92,
+"left_nifty": 25921.8
+},
+{
+"stock": "GLENMARK",
+"joined": "2026-12-10",
+"join_px": 2990.0,
+"join_nifty": 25921.8
 }
 ]
 }
