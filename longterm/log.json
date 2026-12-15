@@ -406,7 +406,10 @@
 "stock": "BOSCHLTD",
 "joined": "2026-12-02",
 "join_px": 53890.0,
-"join_nifty": 25635.75
+"join_nifty": 25635.75,
+"left": "2026-12-15",
+"left_px": 58275.0,
+"left_nifty": 25934.55
 },
 {
 "stock": "ADANIPOWER",
@@ -427,7 +430,10 @@
 "stock": "ADANIGREEN",
 "joined": "2026-12-02",
 "join_px": 1220.6,
-"join_nifty": 25635.75
+"join_nifty": 25635.75,
+"left": "2026-12-15",
+"left_px": 1140.4,
+"left_nifty": 25934.55
 },
 {
 "stock": "HINDCOPPER",
@@ -496,7 +502,28 @@
 "stock": "GLENMARK",
 "joined": "2026-12-10",
 "join_px": 2990.0,
-"join_nifty": 25921.8
+"join_nifty": 25921.8,
+"left": "2026-12-15",
+"left_px": 3051.6,
+"left_nifty": 25934.55
+},
+{
+"stock": "POWERINDIA",
+"joined": "2026-12-15",
+"join_px": 30640.0,
+"join_nifty": 25934.55
+},
+{
+"stock": "PAYTM",
+"joined": "2026-12-15",
+"join_px": 1645.6,
+"join_nifty": 25934.55
+},
+{
+"stock": "KALYANKJIL",
+"joined": "2026-12-15",
+"join_px": 703.5,
+"join_nifty": 25934.55
 }
 ]
 }
