@@ -535,13 +535,31 @@
 "stock": "UNIONBANK",
 "joined": "2026-12-16",
 "join_px": 196.76,
-"join_nifty": 25815.4
+"join_nifty": 25815.4,
+"left": "2026-12-15",
+"left_px": 205.6,
+"left_nifty": 25900.6
 },
 {
 "stock": "ADANIGREEN",
 "joined": "2026-12-16",
 "join_px": 1136.7,
-"join_nifty": 25815.4
+"join_nifty": 25815.4,
+"left": "2026-12-15",
+"left_px": 1147.2,
+"left_nifty": 25900.6
+},
+{
+"stock": "BSE",
+"joined": "2026-12-15",
+"join_px": 4060.0,
+"join_nifty": 25900.6
+},
+{
+"stock": "ABB",
+"joined": "2026-12-15",
+"join_px": 7434.0,
+"join_nifty": 25900.6
 }
 ]
 }
