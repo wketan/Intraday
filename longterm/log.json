@@ -100,7 +100,10 @@
 "stock": "FEDERALBNK",
 "joined": "2026-10-30",
 "join_px": 339.7,
-"join_nifty": 23053.1
+"join_nifty": 23053.1,
+"left": "2026-12-17",
+"left_px": 346.0,
+"left_nifty": 25660.25
 },
 {
 "stock": "SAIL",
@@ -559,7 +562,22 @@
 "stock": "ABB",
 "joined": "2026-12-15",
 "join_px": 7434.0,
-"join_nifty": 25900.6
+"join_nifty": 25900.6,
+"left": "2026-12-17",
+"left_px": 7540.0,
+"left_nifty": 25660.25
+},
+{
+"stock": "ADANIGREEN",
+"joined": "2026-12-17",
+"join_px": 1112.8,
+"join_nifty": 25660.25
+},
+{
+"stock": "UNIONBANK",
+"joined": "2026-12-17",
+"join_px": 198.94,
+"join_nifty": 25660.25
 }
 ]
 }
