@@ -61,7 +61,10 @@
 "stock": "MOTHERSON",
 "joined": "2026-10-30",
 "join_px": 156.5,
-"join_nifty": 23053.1
+"join_nifty": 23053.1,
+"left": "2026-12-18",
+"left_px": 166.17,
+"left_nifty": 25728.55
 },
 {
 "stock": "GVT&D",
@@ -578,6 +581,12 @@
 "joined": "2026-12-17",
 "join_px": 198.94,
 "join_nifty": 25660.25
+},
+{
+"stock": "FEDERALBNK",
+"joined": "2026-12-18",
+"join_px": 343.0,
+"join_nifty": 25728.55
 }
 ]
 }
