@@ -529,13 +529,19 @@
 "stock": "PAYTM",
 "joined": "2026-12-15",
 "join_px": 1645.6,
-"join_nifty": 25934.55
+"join_nifty": 25934.55,
+"left": "2026-12-22",
+"left_px": 1632.0,
+"left_nifty": 25465.2
 },
 {
 "stock": "KALYANKJIL",
 "joined": "2026-12-15",
 "join_px": 703.5,
-"join_nifty": 25934.55
+"join_nifty": 25934.55,
+"left": "2026-12-22",
+"left_px": 701.0,
+"left_nifty": 25465.2
 },
 {
 "stock": "UNIONBANK",
@@ -587,6 +593,18 @@
 "joined": "2026-12-18",
 "join_px": 343.0,
 "join_nifty": 25728.55
+},
+{
+"stock": "MOTHERSON",
+"joined": "2026-12-22",
+"join_px": 164.22,
+"join_nifty": 25465.2
+},
+{
+"stock": "PNB",
+"joined": "2026-12-22",
+"join_px": 141.73,
+"join_nifty": 25465.2
 }
 ]
 }
