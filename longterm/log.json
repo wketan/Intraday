@@ -580,7 +580,10 @@
 "stock": "ADANIGREEN",
 "joined": "2026-12-17",
 "join_px": 1112.8,
-"join_nifty": 25660.25
+"join_nifty": 25660.25,
+"left": "2026-12-23",
+"left_px": 1054.5,
+"left_nifty": 25526.0
 },
 {
 "stock": "UNIONBANK",
@@ -604,7 +607,22 @@
 "stock": "PNB",
 "joined": "2026-12-22",
 "join_px": 141.73,
-"join_nifty": 25465.2
+"join_nifty": 25465.2,
+"left": "2026-12-23",
+"left_px": 142.62,
+"left_nifty": 25526.0
+},
+{
+"stock": "KALYANKJIL",
+"joined": "2026-12-23",
+"join_px": 715.9,
+"join_nifty": 25526.0
+},
+{
+"stock": "BOSCHLTD",
+"joined": "2026-12-23",
+"join_px": 3270.0,
+"join_nifty": 25526.0
 }
 ]
 }
