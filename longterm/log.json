@@ -349,7 +349,10 @@
 "stock": "GVT&D",
 "joined": "2026-11-23",
 "join_px": 4195.0,
-"join_nifty": 25349.65
+"join_nifty": 25349.65,
+"left": "2026-12-24",
+"left_px": 4048.0,
+"left_nifty": 25280.4
 },
 {
 "stock": "ZYDUSLIFE",
@@ -616,13 +619,28 @@
 "stock": "KALYANKJIL",
 "joined": "2026-12-23",
 "join_px": 715.9,
-"join_nifty": 25526.0
+"join_nifty": 25526.0,
+"left": "2026-12-24",
+"left_px": 717.3,
+"left_nifty": 25280.4
 },
 {
 "stock": "BOSCHLTD",
 "joined": "2026-12-23",
 "join_px": 3270.0,
 "join_nifty": 25526.0
+},
+{
+"stock": "GLENMARK",
+"joined": "2026-12-24",
+"join_px": 3292.8,
+"join_nifty": 25280.4
+},
+{
+"stock": "ABB",
+"joined": "2026-12-24",
+"join_px": 7570.0,
+"join_nifty": 25280.4
 }
 ]
 }
