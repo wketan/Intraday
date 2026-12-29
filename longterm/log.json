@@ -598,7 +598,10 @@
 "stock": "FEDERALBNK",
 "joined": "2026-12-18",
 "join_px": 343.0,
-"join_nifty": 25728.55
+"join_nifty": 25728.55,
+"left": "2026-12-28",
+"left_px": 342.0,
+"left_nifty": 25390.65
 },
 {
 "stock": "MOTHERSON",
@@ -628,7 +631,10 @@
 "stock": "BOSCHLTD",
 "joined": "2026-12-23",
 "join_px": 3270.0,
-"join_nifty": 25526.0
+"join_nifty": 25526.0,
+"left": "2026-12-28",
+"left_px": 2765.0,
+"left_nifty": 25390.65
 },
 {
 "stock": "GLENMARK",
@@ -641,6 +647,18 @@
 "joined": "2026-12-24",
 "join_px": 7570.0,
 "join_nifty": 25280.4
+},
+{
+"stock": "GVT&D",
+"joined": "2026-12-28",
+"join_px": 4119.0,
+"join_nifty": 25390.65
+},
+{
+"stock": "PAYTM",
+"joined": "2026-12-28",
+"join_px": 1610.9,
+"join_nifty": 25390.65
 }
 ]
 }
