@@ -685,7 +685,16 @@
 "stock": "FEDERALBNK",
 "joined": "2026-12-30",
 "join_px": 345.0,
-"join_nifty": 25078.65
+"join_nifty": 25078.65,
+"left": "2026-12-31",
+"left_px": 343.25,
+"left_nifty": 25309.9
+},
+{
+"stock": "KALYANKJIL",
+"joined": "2026-12-31",
+"join_px": 694.75,
+"join_nifty": 25309.9
 }
 ]
 }
